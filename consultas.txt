@@ -1,0 +1,107 @@
+Ingresamos el nuevo documento. 
+
+{
+  "REPORTE #": 900,
+  "MUNICIPIO": "CALI",
+  "CODIGO DIVIPOLA": 76001,
+  "DIA": 15,
+  "MES": "JULIO",
+  "MES EN NUMERO": 7,
+  "AÑO": 2025,
+  "TOTAL FALLECIDOS": 0,
+  "TOTAL LESIONADOS": 1,
+  "LATITUD": "3.4510",
+  "LONGITUD": "-76.5320"
+}
+
+consultas
+
+{
+  "MES EN NUMERO": 1,
+  "TOTAL FALLECIDOS": {
+    "$gte": 1
+  }
+}
+
+
+{
+  MUNICIPIO: { $in: ["DAGUA", "ALCALA", "CALIMA DARIEN"] },
+  "TOTAL FALLECIDOS": 1
+}
+
+
+Búsqueda por patrones
+
+{
+  "MUNICIPIO": {
+    "$regex": "VICTORIA",
+    "$options": "i"
+  }
+}
+
+
+
+Consultas de agregación
+
+  {
+    "$group": {
+      "_id": "$MUNICIPIO",
+      "total": { "$sum": 1 }
+    }
+  }
+
+  {
+    "$sort": {
+      "total": -1
+    }
+
+
+
+{
+    "$group": {
+      "_id": "$MUNICIPIO",
+      "fallecidos": { "$sum": "$TOTAL FALLECIDOS" },
+      "lesionados": { "$sum": "$TOTAL LESIONADOS" }
+    }
+  }
+
+  {
+    "$sort": {
+      "fallecidos": -1
+    }
+  }
+
+
+Estadísticas 
+
+[
+  {
+    "$group": {
+      "_id": "$MES EN NUMERO",
+      "siniestros": { "$sum": 1 },
+      "totalFallecidos": { "$sum": "$TOTAL FALLECIDOS" },
+      "totalLesionados": { "$sum": "$TOTAL LESIONADOS" },
+      "promedioFallecidos": { "$avg": "$TOTAL FALLECIDOS" },
+      "promedioLesionados": { "$avg": "$TOTAL LESIONADOS" }
+    }
+  },
+  {
+    "$sort": {
+      "_id": 1
+    }
+  }
+]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
